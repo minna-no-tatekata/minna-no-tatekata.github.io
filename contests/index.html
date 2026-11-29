@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公開コンペ一覧｜みんなの建てかた</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<header><strong>みんなの建てかた</strong><div class="sub">土地活用の無料事業計画書と、設計コンペの場</div>
+<nav><a href="../index.html">トップ</a><a href="../about.html">相談役</a><a href="../documents.html">お送りいただく資料</a><a href="index.html">公開コンペ</a><a href="../members.html">事務所の方へ</a><a href="../members.html#ryokin">料金表</a></nav></header>
+<main>
+<h1>公開コンペ一覧</h1>
+<p class="note">施主の同意を得た案件のみ掲載します。氏名・連絡先・正確な所在地は載せません。参加は1案件につき3社まで。投票は施主の選定後に公開し、選定には使いません。選ぶのは施主です。運営者は推薦しません。</p>
+<table>
+<thead><tr><th>案件ID</th><th>所在（町丁目）</th><th>敷地面積</th><th>状況</th><th>提案数</th><th>詳細</th></tr></thead>
+<tbody id="rows"><tr><td colspan="6">掲載中の案件はありません。</td></tr></tbody>
+</table>
+<!-- 案件ごとのページ雛形：contests/_template.html。一覧はスプレッドシートから contests.json を生成して読み込む想定 -->
+<script>
+fetch("contests.json").then(r=>r.ok?r.json():[]).then(list=>{
+  if(!list.length)return;
+  const tb=document.getElementById("rows");tb.innerHTML="";
+  list.forEach(c=>{const tr=document.createElement("tr");
+    [c.id,c.area,c.site_m2+"㎡",c.status,c.proposals].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
+    const td=document.createElement("td");const a=document.createElement("a");a.href=encodeURIComponent(c.id)+".html";a.textContent="見る";td.appendChild(a);tr.appendChild(td);tb.appendChild(tr)});
+}).catch(()=>{});
+</script>
+</main>
+<footer>運営者：工人サポート社<br><a href="../legal/利用規約.html">利用規約</a>・<a href="../legal/プライバシーポリシー.html">プライバシーポリシー</a></footer>
+</body></html>
